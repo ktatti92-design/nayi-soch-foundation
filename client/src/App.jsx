@@ -50,6 +50,7 @@ import {
 } from "./content";
 
 import api from "./api";
+import Education from './pages/Education';
 
 
 // ============================================================
@@ -73,7 +74,16 @@ const fade = {
 // MISSION CARD COMPONENT
 // ============================================================
 
+
 function MissionCard({ mission }) {
+
+  const destination =
+    mission.slug === "education"
+      ? "/missions/education"
+      : mission.slug === "gaushala"
+      ? "/gaushala"
+      : `/missions/${mission.slug}`;
+
   return (
     <motion.article
       className="mission-card"
@@ -92,7 +102,9 @@ function MissionCard({ mission }) {
         duration: 0.5,
       }}
     >
+
       <div className="mission-card-image">
+
         <img
           src={mission.image}
           alt={mission.title}
@@ -101,32 +113,42 @@ function MissionCard({ mission }) {
         <span className="mission-number">
           {mission.number}
         </span>
+
       </div>
 
+
       <div className="mission-card-body">
+
         <div className="icon-bubble">
           <MissionIcon slug={mission.slug} />
         </div>
 
-        <h3>{mission.title}</h3>
+        <h3>
+          {mission.title}
+        </h3>
 
-        <p>{mission.intro}</p>
+        <p>
+          {mission.intro}
+        </p>
+
+
+        {/* OPEN THE CORRECT MISSION PAGE */}
 
         <Link
-          to={
-            mission.slug === "gaushala"
-              ? "/gaushala"
-              : `/missions/${mission.slug}`
-          }
+          to={destination}
           className="text-link"
         >
           Explore Mission
+
           <ArrowUpRight size={17} />
         </Link>
+
       </div>
+
     </motion.article>
   );
 }
+
 
 // ============================================================
 // HOME PAGE
@@ -2162,6 +2184,7 @@ function App() {
           path="/missions/:slug"
           element={<MissionDetailPage />}
         />
+        <Route path="/missions/education"element={<Education />}/>
 
         {/* GAUSHALA */}
         <Route
@@ -2215,6 +2238,8 @@ function App() {
           path="*"
           element={<NotFoundPage />}
         />
+        
+        
 
       </Routes>
 

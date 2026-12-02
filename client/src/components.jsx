@@ -25,158 +25,159 @@ import {
 import { organisation } from './content'
 
 
+
 // ============================================================
-// HEADER COMPONENT
-// Responsive desktop and mobile navigation
+// RESPONSIVE HEADER
 // ============================================================
 
 export function Header() {
 
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
-  const menuRef = useRef(null)
+  const [isMobile, setIsMobile] = useState(false);
 
-  const location = useLocation()
+  const headerRef = useRef(null);
+
+  const location = useLocation();
 
 
-  // Navigation links
+  // NAVIGATION LINKS
 
   const links = [
-    ['About', '/about'],
-    ['Our Missions', '/missions'],
-    ['Gaushala', '/gaushala'],
-    ['Transparency', '/transparency'],
-    ['Get Involved', '/get-involved'],
-  ]
+  ['Home', '/'],
+  ['About', '/about'],
+  ['Our Missions', '/missions'],
+  ['Gaushala', '/gaushala'],
+  ['Transparency', '/transparency'],
+  ['Get Involved', '/get-involved'],
+];
 
 
-  // Close menu
-
-  const closeMenu = () => {
-    setOpen(false)
-  }
-
-
-  // Toggle menu
-
-  const toggleMenu = () => {
-    setOpen(previous => !previous)
-  }
-
-
-  // Automatically close menu after navigation
-
-  useEffect(() => {
-    setOpen(false)
-  }, [location.pathname])
-
-
-  // Close menu when clicking outside
+  // CHECK SCREEN SIZE
 
   useEffect(() => {
 
-    function handleOutsideClick(event) {
+    const mediaQuery = window.matchMedia(
+      '(max-width: 900px)'
+    );
 
-      if (
-        menuRef.current &&
-        !menuRef.current.contains(event.target)
-      ) {
-        setOpen(false)
-      }
+    const updateScreen = () => {
+      setIsMobile(mediaQuery.matches);
+    };
 
-    }
+    updateScreen();
 
-    document.addEventListener(
-      'mousedown',
-      handleOutsideClick
-    )
-
-    document.addEventListener(
-      'touchstart',
-      handleOutsideClick
-    )
+    mediaQuery.addEventListener(
+      'change',
+      updateScreen
+    );
 
     return () => {
+      mediaQuery.removeEventListener(
+        'change',
+        updateScreen
+      );
+    };
 
-      document.removeEventListener(
-        'mousedown',
-        handleOutsideClick
-      )
-
-      document.removeEventListener(
-        'touchstart',
-        handleOutsideClick
-      )
-
-    }
-
-  }, [])
+  }, []);
 
 
-  // Close menu with Escape key
+  // CLOSE MENU AFTER NAVIGATION
+
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
+
+
+  // CLOSE MENU WHEN CLICKING OUTSIDE
 
   useEffect(() => {
 
-    function handleEscape(event) {
+    const handleOutsideClick = (event) => {
 
-      if (event.key === 'Escape') {
-        setOpen(false)
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target)
+      ) {
+        setOpen(false);
       }
 
-    }
+    };
+
+    document.addEventListener(
+      'pointerdown',
+      handleOutsideClick
+    );
+
+    return () => {
+      document.removeEventListener(
+        'pointerdown',
+        handleOutsideClick
+      );
+    };
+
+  }, []);
+
+
+  // CLOSE MENU WITH ESCAPE
+
+  useEffect(() => {
+
+    const handleEscape = (event) => {
+
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+
+    };
 
     document.addEventListener(
       'keydown',
       handleEscape
-    )
+    );
 
     return () => {
       document.removeEventListener(
         'keydown',
         handleEscape
-      )
-    }
+      );
+    };
 
-  }, [])
+  }, []);
 
 
-  // Close mobile menu when returning to desktop size
+  // TOGGLE MENU
 
-  useEffect(() => {
+  const toggleMenu = () => {
+    setOpen(previous => !previous);
+  };
 
-    function handleResize() {
 
-      if (window.innerWidth > 900) {
-        setOpen(false)
-      }
+  // CLOSE MENU
 
-    }
+  const closeMenu = () => {
+    setOpen(false);
+  };
 
-    window.addEventListener(
-      'resize',
-      handleResize
-    )
 
-    return () => {
-      window.removeEventListener(
-        'resize',
-        handleResize
-      )
-    }
+  // IMPORTANT:
+  // On mobile, completely remove the navigation from
+  // the DOM when the menu is closed.
 
-  }, [])
+  const showNavigation = !isMobile || open;
 
 
   return (
 
-    <header className="site-header">
+    <header
+      className="site-header"
+      ref={headerRef}
+    >
 
-      <div
-        className="container nav-wrap"
-        ref={menuRef}
-      >
+      <div className="container nav-wrap">
 
-        {/* BRAND LOGO */}
+
+        {/* LOGO */}
 
         <Link
           to="/"
@@ -185,7 +186,7 @@ export function Header() {
         >
 
           <span className="brand-mark">
-            <Leaf size={23} />
+            <Leaf size={25} />
           </span>
 
           <span className="brand-text">
@@ -203,7 +204,7 @@ export function Header() {
         </Link>
 
 
-        {/* MOBILE MENU BUTTON */}
+        {/* MOBILE HAMBURGER */}
 
         <button
           type="button"
@@ -211,96 +212,82 @@ export function Header() {
           onClick={toggleMenu}
           aria-label={
             open
-              ? 'Close navigation menu'
-              : 'Open navigation menu'
+              ? 'Close navigation'
+              : 'Open navigation'
           }
           aria-expanded={open}
           aria-controls="main-navigation"
         >
 
           {open ? (
-            <X size={27} />
+            <X size={29} />
           ) : (
-            <Menu size={27} />
+            <Menu size={29} />
           )}
 
         </button>
 
 
-        {/* NAVIGATION LINKS */}
+        {/* NAVIGATION */}
 
-        <nav
-          id="main-navigation"
-          className={
-            open
-              ? 'nav-links open'
-              : 'nav-links'
-          }
-          aria-hidden={
-            window.innerWidth <= 900
-              ? !open
-              : undefined
-          }
-        >
+        {showNavigation && (
 
-          {links.map(([label, path]) => (
-
-            <NavLink
-              key={path}
-              to={path}
-              end
-              onClick={closeMenu}
-              tabIndex={
-                window.innerWidth <= 900 && !open
-                  ? -1
-                  : 0
-              }
-              className={({ isActive }) =>
-
-                isActive
-                  ? 'active'
-                  : ''
-
-              }
-            >
-
-              {label}
-
-            </NavLink>
-
-          ))}
-
-
-          {/* DONATE BUTTON */}
-
-          <Link
-            className="btn btn-small"
-            to="/donate"
-            onClick={closeMenu}
-            tabIndex={
-              window.innerWidth <= 900 && !open
-                ? -1
-                : 0
+          <nav
+            id="main-navigation"
+            className={
+              isMobile
+                ? 'nav-links open'
+                : 'nav-links'
             }
           >
 
-            <Heart size={16} />
+            {links.map(([label, path]) => (
 
-            Donate
+              <NavLink
+                key={path}
+                to={path}
+                end
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  isActive ? 'active' : ''
+                }
+              >
 
-            <ArrowUpRight size={15} />
+                {label}
 
-          </Link>
+              </NavLink>
 
-        </nav>
+            ))}
+
+
+            {/* DONATE */}
+
+            <Link
+              className="btn btn-small"
+              to="/donate"
+              onClick={closeMenu}
+            >
+
+              <Heart size={18} />
+
+              Donate
+
+              <ArrowUpRight size={15} />
+
+            </Link>
+
+          </nav>
+
+        )}
 
       </div>
 
     </header>
 
-  )
+  );
 
 }
+
 
 
 
