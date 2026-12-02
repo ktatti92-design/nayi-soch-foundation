@@ -1456,9 +1456,675 @@ function Home() {
 }
 
 
+// ============================================================
+// REUSABLE PAGE LAYOUT
+// ============================================================
+
+function DestinationPage({
+  eyebrow,
+  title,
+  description,
+  children,
+}) {
+  return (
+    <>
+      <PageIntro
+        eyebrow={eyebrow}
+        title={title}
+        description={description}
+      />
+
+      <section className="section">
+        <div className="container">
+          {children}
+        </div>
+      </section>
+    </>
+  );
+}
+
+
+// ============================================================
+// ABOUT PAGE
+// ============================================================
+
+function AboutPage() {
+  return (
+    <DestinationPage
+      eyebrow="About Our Foundation"
+      title="A new thought for a better tomorrow."
+      description="Learn about our identity, charitable vision and commitment to responsible service."
+    >
+      <div className="two-col">
+        <div>
+          <h2>Who We Are</h2>
+
+          <p>
+            Nayi Soch Ki Nayi Udaan Foundation is a charitable
+            trust established with the belief that a better
+            society can be built through education,
+            environmental responsibility and compassion.
+          </p>
+
+          <p>
+            Our vision brings together different areas of
+            public benefit. We want to encourage educational
+            opportunities, greater awareness of environmental
+            protection and responsible care for animals.
+          </p>
+
+          <p>
+            We understand that meaningful charitable work
+            requires planning, cooperation and accountability.
+            Our programmes are being developed with these
+            principles in mind.
+          </p>
+        </div>
+
+        <div className="panel">
+          <h3>Our Core Values</h3>
+
+          <ul className="check-list">
+            <li>Compassion and humanity</li>
+            <li>Education and equal opportunity</li>
+            <li>Environmental responsibility</li>
+            <li>Animal welfare</li>
+            <li>Honesty and transparency</li>
+            <li>Responsible use of resources</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="about-statement">
+        <h3>Our Guiding Belief</h3>
+
+        <p>
+          We believe that every meaningful change begins
+          with a thought, grows through collective effort
+          and becomes valuable through responsible action.
+        </p>
+      </div>
+
+      <Link to="/journey" className="btn">
+        Explore Our Journey
+        <ArrowRight size={17} />
+      </Link>
+    </DestinationPage>
+  );
+}
+
+
+// ============================================================
+// OUR MISSIONS PAGE
+// ============================================================
+
+function MissionsPage() {
+  return (
+    <DestinationPage
+      eyebrow="What We Stand For"
+      title="Our missions. Our responsibility."
+      description="Explore the three central causes that guide the Foundation's charitable vision: education, river cleanliness and animal welfare."
+    >
+      <div className="mission-grid">
+        {missions.map((mission) => (
+          <MissionCard
+            key={mission.slug}
+            mission={mission}
+          />
+        ))}
+      </div>
+    </DestinationPage>
+  );
+}
+
+
+// ============================================================
+// INDIVIDUAL MISSION PAGE
+// ============================================================
+
+function MissionDetailPage() {
+  const { slug } = useParams();
+
+  const mission = missions.find(
+    (item) => item.slug === slug
+  );
+
+  if (!mission) {
+    return <Navigate to="/missions" replace />;
+  }
+
+  return (
+    <>
+      <div className="detail-hero">
+        <img
+          src={mission.image}
+          alt={mission.title}
+        />
+
+        <div className="detail-hero-shade" />
+
+        <div className="container detail-hero-content">
+          <span className="eyebrow eyebrow-light">
+            Our Mission {mission.number}
+          </span>
+
+          <h1>{mission.title}</h1>
+
+          <p>{mission.subtitle}</p>
+        </div>
+      </div>
+
+      <section className="section">
+        <div className="container two-col">
+          <div>
+            <span className="eyebrow">
+              Our intention
+            </span>
+
+            <h2>{mission.subtitle}</h2>
+
+            <p>{mission.intro}</p>
+
+            {mission.why && (
+              <>
+                <h3>Why This Matters</h3>
+                <p>{mission.why}</p>
+              </>
+            )}
+
+            {mission.vision && (
+              <>
+                <h3>Our Vision</h3>
+                <p>{mission.vision}</p>
+              </>
+            )}
+
+            <div className="notice">
+              <b>Programme Status</b>
+
+              <p>
+                This page describes the Foundation's
+                charitable objectives and proposed areas
+                of work. It does not claim that every
+                listed activity has already been carried out.
+              </p>
+            </div>
+          </div>
+
+          <div className="panel">
+            <h3>Areas of Focus</h3>
+
+            {mission.areas?.map((area, index) => {
+              const title = Array.isArray(area)
+                ? area[0]
+                : area;
+
+              const description = Array.isArray(area)
+                ? area[1]
+                : "";
+
+              return (
+                <div
+                  className="compact-area"
+                  key={`${title}-${index}`}
+                >
+                  <b>{title}</b>
+                  {description && <p>{description}</p>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-soft">
+        <div className="container">
+          <h2>Be Part of This Mission</h2>
+
+          <p>
+            Explore ways to contribute your time, knowledge
+            or support to the Foundation's charitable work.
+          </p>
+
+          <div className="hero-actions">
+            <Link to="/get-involved" className="btn">
+              Get Involved
+              <ArrowRight size={17} />
+            </Link>
+
+            <Link to="/contact" className="btn btn-outline">
+              Contact Us
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+
+// ============================================================
+// GAUSHALA PAGE
+// ============================================================
+
+function GaushalaPage() {
+  return (
+    <DestinationPage
+      eyebrow="Animal Welfare"
+      title="Gaushala and compassionate animal care"
+      description="Our approach to animal welfare is guided by compassion, responsible shelter management and attention to everyday care."
+    >
+      <div className="two-col">
+        <div>
+          <h2>Care for Every Life</h2>
+
+          <p>
+            The Foundation has stated that it owns an
+            existing Gaushala. The welfare of animals
+            requires consistent attention and responsible
+            management.
+          </p>
+
+          <p>
+            Suitable fodder, clean drinking water,
+            hygienic surroundings, adequate shelter
+            and access to veterinary care are important
+            elements of animal welfare.
+          </p>
+
+          <p>
+            Information about the Gaushala's location,
+            animal count and facilities will be shared
+            after verification.
+          </p>
+        </div>
+
+        <div className="panel">
+          <h3>Our Animal Care Priorities</h3>
+
+          <ul className="check-list">
+            <li>Suitable fodder and clean water</li>
+            <li>Veterinary consultation</li>
+            <li>Clean shelter and hygiene</li>
+            <li>Preventive care under veterinary guidance</li>
+            <li>Responsible animal handling</li>
+            <li>Awareness against animal cruelty</li>
+          </ul>
+        </div>
+      </div>
+
+      <Link
+        to="/donate"
+        className="btn"
+      >
+        Support Animal Welfare
+        <Heart size={17} />
+      </Link>
+    </DestinationPage>
+  );
+}
+
+
+// ============================================================
+// TRANSPARENCY PAGE
+// ============================================================
+
+function TransparencyPage() {
+  return (
+    <DestinationPage
+      eyebrow="Trust and Accountability"
+      title="Transparency is part of our responsibility."
+      description="We believe supporters should receive clear, honest and verifiable information about the Foundation."
+    >
+      <div className="two-col">
+        <div>
+          <h2>Our Commitment to Accountability</h2>
+
+          <p>
+            Public trust is important to every charitable
+            organisation. We aim to maintain appropriate
+            records, communicate responsibly and share
+            verified information about our activities.
+          </p>
+
+          <p>
+            We do not want to publish invented project
+            figures, unverified photographs or claims
+            about achievements that have not taken place.
+          </p>
+
+          <p>
+            As the Foundation develops its programmes,
+            relevant information and supporting documents
+            can be added to this section.
+          </p>
+        </div>
+
+        <div className="panel">
+          <h3>Information We Aim to Share</h3>
+
+          <ul className="check-list">
+            <li>Trust registration details</li>
+            <li>Approved organisational documents</li>
+            <li>Programme and activity updates</li>
+            <li>Financial and audit information when available</li>
+            <li>Verified donation information</li>
+            <li>Authentic photographs and reports</li>
+          </ul>
+        </div>
+      </div>
+    </DestinationPage>
+  );
+}
+
+
+// ============================================================
+// GET INVOLVED PAGE
+// ============================================================
+
+function GetInvolvedPage() {
+  return (
+    <DestinationPage
+      eyebrow="Become a Part of Our Journey"
+      title="Your time, skills and ideas can make a difference."
+      description="A stronger community grows when people bring their knowledge, energy and willingness to help."
+    >
+      <div className="home-help-grid">
+        <article className="home-help-card">
+          <BookOpen size={28} />
+
+          <h3>Education Volunteers</h3>
+
+          <p>
+            Teachers, students and education professionals
+            can share ideas about learning support,
+            educational resources and student development.
+          </p>
+        </article>
+
+        <article className="home-help-card">
+          <Leaf size={28} />
+
+          <h3>Environmental Volunteers</h3>
+
+          <p>
+            People interested in nature and conservation
+            can explore opportunities related to
+            environmental awareness and community
+            participation.
+          </p>
+        </article>
+
+        <article className="home-help-card">
+          <PawPrint size={28} />
+
+          <h3>Animal Care Professionals</h3>
+
+          <p>
+            Veterinarians and people with relevant
+            animal-care experience can contribute
+            knowledge about responsible animal welfare.
+          </p>
+        </article>
+      </div>
+
+      <div className="about-statement">
+        <h3>Interested in participating?</h3>
+
+        <p>
+          Send us a message describing your experience
+          and the area in which you would like to contribute.
+        </p>
+
+        <Link to="/contact" className="btn">
+          Contact the Foundation
+          <ArrowRight size={17} />
+        </Link>
+      </div>
+    </DestinationPage>
+  );
+}
+
+
+// ============================================================
+// DONATE PAGE
+// ============================================================
+
+function DonatePage() {
+  return (
+    <DestinationPage
+      eyebrow="Support Our Charitable Objectives"
+      title="Be a part of positive change."
+      description="Your interest in supporting the Foundation's charitable objectives is appreciated. We believe every contribution must be handled responsibly."
+    >
+      <div className="two-col">
+        <div>
+          <h2>Where Your Support May Be Directed</h2>
+
+          <p>
+            The Foundation's charitable objectives include
+            education, river cleanliness, animal welfare
+            and other areas of public benefit.
+          </p>
+
+          <p>
+            Support may be considered for general charitable
+            purposes or specific initiatives, subject to
+            the Foundation's requirements and available
+            programme plans.
+          </p>
+
+          <h3>Important Information</h3>
+
+          <p>
+            Online payments are not enabled in this
+            website version. Please do not transfer
+            funds to personal accounts or rely on
+            unofficial payment instructions.
+          </p>
+        </div>
+
+        <div className="panel">
+          <h3>Donation Enquiries</h3>
+
+          <p>
+            Contact the Foundation to request verified
+            contribution instructions and information
+            about the relevant charitable purpose.
+          </p>
+
+          <Link to="/contact" className="btn">
+            Make a Donation Enquiry
+            <ArrowRight size={17} />
+          </Link>
+
+          <p className="small-note">
+            Any 80G tax benefit is subject to valid
+            approval and applicable legal conditions.
+          </p>
+        </div>
+      </div>
+    </DestinationPage>
+  );
+}
+
+
+// ============================================================
+// CONTACT PAGE
+// ============================================================
+
+function ContactPage() {
+  return (
+    <DestinationPage
+      eyebrow="Get in Touch"
+      title="We welcome meaningful conversations."
+      description="Contact the Foundation for general enquiries, volunteering interest or potential partnerships."
+    >
+      <div className="two-col">
+        <div>
+          <h2>Connect With Us</h2>
+
+          <p>
+            Whether you would like to learn more about
+            our charitable objectives, discuss a possible
+            collaboration or express an interest in
+            participating, we welcome your enquiry.
+          </p>
+
+          <p>
+            Official contact details can be added here
+            once the Foundation's email address and
+            telephone number are confirmed.
+          </p>
+        </div>
+
+        <div className="panel">
+          <h3>Registered Organisation</h3>
+
+          <p>
+            {organisation?.name ||
+              "Nayi Soch Ki Nayi Udaan Foundation"}
+          </p>
+
+          <p>
+            {organisation?.registeredOffice ||
+              "Registered office details to be confirmed."}
+          </p>
+
+          <Link to="/get-involved" className="btn">
+            Explore Volunteering
+            <ArrowRight size={17} />
+          </Link>
+        </div>
+      </div>
+    </DestinationPage>
+  );
+}
+
+
+// ============================================================
+// OTHER INITIATIVES PAGE
+// ============================================================
+
+function OtherInitiativesPage() {
+  return (
+    <DestinationPage
+      eyebrow="Our Wider Charitable Vision"
+      title="Other areas where we hope to contribute."
+      description="The Trust Deed describes a wider range of charitable objectives that may be explored as resources and circumstances permit."
+    >
+      <div className="other-grid">
+        {otherInitiatives.map(([title, description]) => (
+          <article
+            className="other-card"
+            key={title}
+          >
+            <span className="icon-bubble">
+              <HandHeart />
+            </span>
+
+            <h3>{title}</h3>
+
+            <p>{description}</p>
+
+            <span className="status-pill">
+              Charitable objective
+            </span>
+          </article>
+        ))}
+      </div>
+    </DestinationPage>
+  );
+}
+
+
+// ============================================================
+// FOUNDATION JOURNEY PAGE
+// ============================================================
+
+function JourneyPage() {
+  return (
+    <DestinationPage
+      eyebrow="Our Journey"
+      title="Every meaningful journey begins somewhere."
+      description="Follow the Foundation's establishment and its current programme-development stage."
+    >
+      <div className="timeline">
+        <div className="timeline-item">
+          <span>2025</span>
+
+          <div>
+            <h3>Foundation Established</h3>
+
+            <p>
+              The Foundation's charitable objectives
+              were set out in its Trust Deed.
+            </p>
+          </div>
+        </div>
+
+        <div className="timeline-item">
+          <span>Present</span>
+
+          <div>
+            <h3>Programme Development</h3>
+
+            <p>
+              Education and river-cleanliness activities
+              are being developed. The Foundation has
+              stated that it owns an existing Gaushala.
+            </p>
+          </div>
+        </div>
+
+        <div className="timeline-item">
+          <span>Looking Ahead</span>
+
+          <div>
+            <h3>Responsible Implementation</h3>
+
+            <p>
+              Verified activities, partnerships and
+              programme updates will be shared as
+              work progresses.
+            </p>
+          </div>
+        </div>
+      </div>
+    </DestinationPage>
+  );
+}
+
+
+// ============================================================
+// NOT FOUND PAGE
+// ============================================================
+
+function NotFoundPage() {
+  return (
+    <DestinationPage
+      eyebrow="404"
+      title="This page could not be found."
+      description="The address may be incorrect or the page may have moved."
+    >
+      <Link to="/" className="btn">
+        Return to Homepage
+        <ArrowRight size={17} />
+      </Link>
+    </DestinationPage>
+  );
+}
+
+
+
 
 // ============================================================
 // MAIN APP COMPONENT
+// ============================================================
+
+
+// ============================================================
+// MAIN APP COMPONENT AND ROUTES
 // ============================================================
 
 function App() {
@@ -1467,23 +2133,94 @@ function App() {
       <Header />
 
       <Routes>
+
+        {/* HOMEPAGE */}
         <Route
           path="/"
           element={<Home />}
         />
 
-        {/* Temporary fallback until other page components are added */}
+        {/* ABOUT */}
+        <Route
+          path="/about"
+          element={<AboutPage />}
+        />
+
+        {/* OUR MISSIONS */}
+        <Route
+          path="/missions"
+          element={<MissionsPage />}
+        />
+
+        <Route
+          path="/our-missions"
+          element={<Navigate to="/missions" replace />}
+        />
+
+        {/* INDIVIDUAL MISSION */}
+        <Route
+          path="/missions/:slug"
+          element={<MissionDetailPage />}
+        />
+
+        {/* GAUSHALA */}
+        <Route
+          path="/gaushala"
+          element={<GaushalaPage />}
+        />
+
+        {/* TRANSPARENCY */}
+        <Route
+          path="/transparency"
+          element={<TransparencyPage />}
+        />
+
+        {/* GET INVOLVED */}
+        <Route
+          path="/get-involved"
+          element={<GetInvolvedPage />}
+        />
+
+        <Route
+          path="/volunteer"
+          element={<Navigate to="/get-involved" replace />}
+        />
+
+        {/* DONATE */}
+        <Route
+          path="/donate"
+          element={<DonatePage />}
+        />
+
+        {/* CONTACT */}
+        <Route
+          path="/contact"
+          element={<ContactPage />}
+        />
+
+        {/* OTHER INITIATIVES */}
+        <Route
+          path="/other-initiatives"
+          element={<OtherInitiativesPage />}
+        />
+
+        {/* FOUNDATION JOURNEY */}
+        <Route
+          path="/journey"
+          element={<JourneyPage />}
+        />
+
+        {/* 404 */}
         <Route
           path="*"
-          element={<Navigate to="/" replace />}
+          element={<NotFoundPage />}
         />
+
       </Routes>
 
       <Footer />
     </>
   );
 }
-
-
 
 export default App;
