@@ -2315,3 +2315,283 @@ footer .container {
     scroll-behavior: auto !important;
   }
 }
+
+
+
+/* =========================================================
+   RESPONSIVE NAVIGATION — CLICK TO OPEN
+========================================================= */
+
+.site-header {
+  position: relative;
+  z-index: 1000;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e9eee9;
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  min-height: 95px;
+}
+
+/* LOGO */
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.header-logo-icon {
+  width: 67px;
+  height: 67px;
+  display: grid;
+  place-items: center;
+  color: #174b35;
+  background: #eff4eb;
+  border: 1px solid #e0e9dc;
+  border-radius: 18px;
+}
+
+.header-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.header-brand-text strong {
+  color: #194b36;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.header-brand-text > span {
+  color: #87958a;
+  font-size: 11px;
+  letter-spacing: 5px;
+}
+
+/* NAVIGATION */
+
+.header-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(17px, 3vw, 35px);
+}
+
+.header-nav-link {
+  text-decoration: none;
+  color: #52635a;
+  font-size: 15px;
+  font-weight: 650;
+  transition: color .25s ease;
+}
+
+.header-nav-link:hover,
+.header-nav-link.active {
+  color: #176143;
+}
+
+/* DONATE BUTTON */
+
+.header-donate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 17px 28px;
+  border-radius: 50px;
+  color: #ffffff;
+  background: #164f39;
+  text-decoration: none;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 10px 25px rgba(16, 65, 45, .13);
+  transition: .25s ease;
+}
+
+.header-donate-btn:hover {
+  color: #fff;
+  background: #226847;
+  transform: translateY(-2px);
+}
+
+/* HAMBURGER BUTTON — HIDDEN ON DESKTOP */
+
+.mobile-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  color: #174b35;
+  background: transparent;
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   TABLET AND MOBILE
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .header-inner {
+    min-height: 85px;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  /* MENU CLOSED BY DEFAULT */
+
+  .site-header .header-navigation {
+    display: none !important;
+
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    gap: 0;
+
+    padding: 13px 20px 25px;
+
+    background: #ffffff;
+    border-top: 1px solid #edf0ec;
+
+    box-shadow: 0 18px 35px rgba(14, 47, 32, .12);
+
+    z-index: 1001;
+  }
+
+  /* MENU OPEN ONLY AFTER BUTTON CLICK */
+
+  .site-header .header-navigation.is-open {
+    display: flex !important;
+  }
+
+  .header-nav-link {
+    display: block;
+    width: 100%;
+    padding: 17px 12px;
+    text-align: center;
+    font-size: 16px;
+    border-bottom: 1px solid #f0f2ef;
+  }
+
+  .header-nav-link.active {
+    color: #176143;
+    background: #f4f7f2;
+    border-radius: 8px;
+  }
+
+  .header-donate-btn {
+    width: 100%;
+    margin-top: 17px;
+    padding: 16px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE SCREENS
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .site-header .container {
+    width: calc(100% - 30px);
+  }
+
+  .header-inner {
+    min-height: 88px;
+    gap: 10px;
+  }
+
+  .header-logo-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+  }
+
+  .header-logo-icon svg {
+    width: 29px;
+    height: 29px;
+  }
+
+  .header-brand {
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .header-brand-text {
+    min-width: 0;
+  }
+
+  .header-brand-text strong {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .header-brand-text > span {
+    font-size: 9px;
+    letter-spacing: 4px;
+  }
+
+  .mobile-menu-toggle {
+    width: 43px;
+    height: 43px;
+  }
+
+  .mobile-menu-toggle svg {
+    width: 29px;
+    height: 29px;
+  }
+
+}
+
+
+/* =========================================================
+   EXTRA SMALL PHONES
+========================================================= */
+
+@media (max-width: 350px) {
+
+  .header-brand-text strong {
+    font-size: 12px;
+  }
+
+  .header-logo-icon {
+    width: 47px;
+    height: 47px;
+  }
+
+  .header-inner {
+    min-height: 78px;
+  }
+
+}
