@@ -1176,25 +1176,6 @@ header nav a,
 
 /* Tablet navigation */
 
-@media (max-width: 900px) {
-  header .navbar,
-  .site-header .navbar {
-    gap: 15px;
-    flex-wrap: wrap;
-  }
-
-  header nav,
-  .site-header nav,
-  .nav-links,
-  .navigation-links,
-  .header-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 12px 18px;
-  }
-}
 
 /* Mobile navigation */
 
@@ -3779,315 +3760,296 @@ img {
 
 
 
-  
 
-/* =========================================
-   MOBILE DROPDOWN - COMPLETE FIX
-========================================= */
-
-@media (max-width: 850px) {
-
-  .mission-dropdown {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    flex-shrink: 0;
-  }
-
-  .mission-dropdown-trigger {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 18px 12px;
-    font-size: 16px;
-    flex-shrink: 0;
-  }
-
-  /* CLOSED STATE */
-  .mission-dropdown-menu {
-    position: static !important;
-    display: none !important;
-
-    width: 100%;
-    height: auto !important;
-    max-height: none !important;
-
-    padding: 0;
-    margin: 0;
-
-    overflow: visible !important;
-
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-
-    transform: none !important;
-    box-shadow: none;
-  }
-
-  /* OPEN STATE */
-  .mission-dropdown-menu.show {
-    display: flex !important;
-    flex-direction: column;
-    gap: 5px;
-
-    width: 100%;
-    height: auto !important;
-    max-height: none !important;
-
-    padding: 10px;
-    margin: 5px 0 12px;
-
-    overflow: visible !important;
-
-    background: #f3f7f1;
-    border: 1px solid #e5ece2;
-    border-radius: 16px;
-
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-
-  /* ALL FIVE MISSION LINKS */
-  .mission-dropdown-menu.show .mission-dropdown-item {
-    display: flex !important;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 13px;
-
-    width: 100%;
-    min-height: 90px;
-    height: auto;
-
-    padding: 17px 14px;
-    margin: 0;
-
-    flex: 0 0 auto;
-    box-sizing: border-box;
-
-    white-space: normal;
-    overflow: visible;
-
-    border-bottom: 1px solid #e5ebe3;
-  }
-
-  .mission-dropdown-menu.show .mission-dropdown-item:last-child {
-    border-bottom: none;
-  }
-
-  .mission-dropdown-menu.show .mission-dropdown-item > span:nth-child(2) {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-  }
-
-  .mission-dropdown-menu.show .mission-dropdown-item strong {
-    font-size: 14px;
-    line-height: 1.4;
-  }
-
-  .mission-dropdown-menu.show .mission-dropdown-item small {
-    font-size: 11px;
-    line-height: 1.5;
-    white-space: normal;
-  }
-
-  .mission-dropdown-menu.show .mission-dropdown-item:hover {
-    transform: none;
-    background: #eaf1e8;
-  }
-
-}
-
-
-/* =========================================
-   MOBILE NAVIGATION SCROLL
-========================================= */
-
-@media (max-width: 680px) {
-
-  .nav-links.open {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-
-    width: 100%;
-    max-height: calc(100dvh - 72px);
-
-    padding: 16px 20px 25px;
-    gap: 8px;
-
-    overflow-x: hidden;
-    overflow-y: auto;
-
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-
-    background: #fff;
-    z-index: 9999;
-  }
-
-  .nav-links.open > a,
-  .nav-links.open > .mission-dropdown {
-    flex-shrink: 0;
-  }
-
-  .nav-links.open > .btn {
-    width: 100%;
-    justify-content: center;
-    margin-top: 12px;
-    flex-shrink: 0;
-  }
-
-}
-
-
-
-
-
-.mission-dropdown-icon {
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #176044;
-  background: #edf3e9;
-  border-radius: 12px;
-}
-
-.mission-dropdown-icon svg {
-  display: block;
-  width: 22px;
-  height: 22px;
-}
-
-
-
-/* =========================================
-   MOBILE NAVIGATION - FINAL RESPONSIVE FIX
-========================================= */
-
-@media (max-width: 900px) {
-
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 9999;
-  }
-
-  .nav-wrap {
-    position: relative;
-  }
-
-  .nav-links.open {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-
-    width: 100%;
-    max-height: calc(100dvh - 72px);
-
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-
-    gap: 5px;
-
-    padding: 18px 20px 25px;
-
-    background: #fff;
-
-    overflow-x: hidden;
-    overflow-y: auto;
-
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-
-    box-shadow: 0 20px 35px rgba(15, 55, 36, .12);
-  }
-
-  /* Let the navigation scroll as one complete panel */
-  .nav-links.open > a,
-  .nav-links.open > .mission-dropdown {
-    flex-shrink: 0;
-  }
-
-  /* Keep the mission dropdown expanded naturally */
-  .nav-links.open .mission-dropdown-menu.show {
-    max-height: none !important;
-    height: auto !important;
-    overflow: visible !important;
-  }
-
-  /* Full-width donate button */
-  .nav-links.open > .btn {
-    width: 100%;
-    margin-top: 12px;
-    flex-shrink: 0;
-  }
-
-}
-
-
-/* MOBILE MISSION MENU - FINAL OVERRIDE */
+/* =========================================================
+   FINAL FIX — MOBILE NAVIGATION AND MISSIONS DROPDOWN
+   Replaces the previous final mobile navigation section
+========================================================= */
 
 @media screen and (max-width: 900px) {
 
-  .nav-links.open {
-    display: flex !important;
-    flex-direction: column !important;
-
-    max-height: calc(100dvh - 100px) !important;
-
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-
-    padding-bottom: 25px !important;
-    -webkit-overflow-scrolling: touch;
+  /* Header */
+  .site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 99999 !important;
+    width: 100% !important;
+    overflow: visible !important;
   }
 
-  .nav-links.open .mission-dropdown {
+  .site-header .nav-wrap {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    min-height: 83px !important;
+    overflow: visible !important;
+  }
+
+  /* Mobile menu button */
+  .site-header .mobile-toggle {
+    display: flex !important;
+    flex: 0 0 46px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+  }
+
+  /* Main mobile navigation */
+  .site-header .nav-links.open {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+
     display: flex !important;
     flex-direction: column !important;
+
+    /* CRITICAL FIX: prevent navigation columns */
+    flex-wrap: nowrap !important;
+    align-content: flex-start !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
 
     width: 100% !important;
     height: auto !important;
-    flex-shrink: 0 !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 90px) !important;
 
-    overflow: visible !important;
+    gap: 4px !important;
+    padding: 14px 18px 24px !important;
+    margin: 0 !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+
+    background: #ffffff !important;
+    border-radius: 0 0 20px 20px !important;
+    box-shadow: 0 18px 40px rgba(0,0,0,.13) !important;
+
+    z-index: 999999 !important;
+    box-sizing: border-box !important;
   }
 
-  .nav-links.open .mission-dropdown-menu.show {
+  /* Home, About, Transparency and Get Involved */
+  .site-header .nav-links.open > a:not(.btn) {
+    display: flex !important;
+    position: static !important;
+
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+
+    width: 100% !important;
+    min-height: 55px !important;
+    height: auto !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 14px !important;
+    margin: 0 !important;
+
+    white-space: normal !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Mission dropdown wrapper */
+  .site-header .nav-links.open > .mission-dropdown {
+    position: static !important;
+
     display: flex !important;
     flex-direction: column !important;
+    flex-wrap: nowrap !important;
 
+    width: 100% !important;
+    min-width: 0 !important;
     height: auto !important;
-    max-height: none !important;
+    min-height: 0 !important;
+
+    flex: 0 0 auto !important;
+
+    align-items: stretch !important;
+    padding: 0 !important;
+    margin: 0 !important;
 
     overflow: visible !important;
+    transform: none !important;
   }
 
-  .nav-links.open .mission-dropdown-item {
+  /* Our Missions button */
+  .site-header .mission-dropdown-trigger {
     display: flex !important;
-    min-height: 90px !important;
+    position: static !important;
+
+    width: 100% !important;
+    min-height: 55px !important;
+
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 14px !important;
+    margin: 0 !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  /* Closed dropdown: completely hidden */
+  .site-header .nav-links.open
+  .mission-dropdown-menu:not(.show) {
+    display: none !important;
+  }
+
+  /* Open dropdown: show all five mission pages */
+  .site-header .nav-links.open
+  .mission-dropdown-menu.show {
+    position: static !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
     height: auto !important;
-    flex-shrink: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    flex: 0 0 auto !important;
+
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+
+    padding: 8px !important;
+    margin: 6px 0 12px !important;
+    gap: 0 !important;
+
+    overflow: visible !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+
+    transform: none !important;
+
+    background: #f3f7f1 !important;
+    border: 1px solid #e5ece2 !important;
+    border-radius: 16px !important;
+
+    box-sizing: border-box !important;
+  }
+
+  /* Individual mission links */
+  .site-header .nav-links.open
+  .mission-dropdown-menu.show
+  .mission-dropdown-item {
+    display: flex !important;
+    position: static !important;
+
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 76px !important;
+    height: auto !important;
+
+    gap: 12px !important;
+    padding: 13px !important;
+    margin: 0 !important;
+
+    white-space: normal !important;
+    color: #164d38 !important;
+
+    border-bottom: 1px solid #e3eae0 !important;
+    border-radius: 10px !important;
+
+    box-sizing: border-box !important;
+    transform: none !important;
+  }
+
+  .site-header .mission-dropdown-item:last-child {
+    border-bottom: none !important;
+  }
+
+  /* Mission item text */
+  .site-header .mission-dropdown-item .mission-dropdown-text,
+  .site-header .mission-dropdown-item > span:nth-child(2) {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+  }
+
+  .site-header .mission-dropdown-item strong {
+    display: block !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+
+  .site-header .mission-dropdown-item small {
+    display: block !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+    white-space: normal !important;
+  }
+
+  /* Mission icons */
+  .site-header .mission-dropdown-item > svg,
+  .site-header .mission-dropdown-icon {
+    display: flex !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .site-header .mission-dropdown-icon {
+    background: #eaf1e8 !important;
+    color: #176044 !important;
+    border-radius: 12px !important;
+  }
+
+  /* Donate button */
+  .site-header .nav-links.open > .btn {
+    display: flex !important;
+    flex: 0 0 auto !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    min-height: 55px !important;
+
+    margin: 12px 0 0 !important;
   }
 
 }
 
+/* Small mobile screens */
+@media screen and (max-width: 400px) {
+
+  .site-header .nav-links.open {
+    padding: 12px 14px 20px !important;
+  }
+
+  .site-header .nav-links.open
+  .mission-dropdown-menu.show
+  .mission-dropdown-item {
+    padding: 11px !important;
+    gap: 9px !important;
+  }
+
+}

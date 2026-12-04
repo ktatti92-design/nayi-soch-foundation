@@ -5,9 +5,6 @@ import {
   useLocation,
 } from 'react-router-dom'
 
-import {
-  HeartHandshake,
-} from 'lucide-react'
 
 import {
   Heart,
@@ -19,8 +16,8 @@ import {
   PawPrint,
   Droplets,
   ChevronDown,
-  Utensils,
   Soup,
+  HeartHandshake,
 
 } from 'lucide-react'
 
@@ -300,12 +297,12 @@ export function Header() {
 <div className="mission-dropdown">
 
   <button
-    type="button"
-    className="mission-dropdown-trigger"
-    onClick={() => setMissionOpen(previous => !previous)}
-    aria-expanded={missionOpen}
-  >
-
+  type="button"
+  className="mission-dropdown-trigger"
+  onClick={() => setMissionOpen(previous => !previous)}
+  aria-expanded={missionOpen}
+  aria-controls="mission-dropdown-list"
+>
     Our Missions
 
     <ChevronDown
@@ -321,12 +318,13 @@ export function Header() {
 
 
   <div
-    className={
-      missionOpen
-        ? 'mission-dropdown-menu show'
-        : 'mission-dropdown-menu'
-    }
-  >
+  id="mission-dropdown-list"
+  className={
+    missionOpen
+      ? 'mission-dropdown-menu show'
+      : 'mission-dropdown-menu'
+  }
+>
 
     {/* EDUCATION PAGE */}
 
