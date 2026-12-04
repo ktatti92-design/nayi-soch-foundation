@@ -3778,75 +3778,183 @@ img {
 }
 
 
+
+  
+
 /* =========================================
-   MOBILE DROPDOWN
+   MOBILE DROPDOWN - COMPLETE FIX
 ========================================= */
 
 @media (max-width: 850px) {
 
   .mission-dropdown {
-    width: 100%;
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: stretch;
+    width: 100%;
+    flex-shrink: 0;
   }
 
   .mission-dropdown-trigger {
     width: 100%;
+    display: flex;
+    align-items: center;
     justify-content: center;
-    padding: 14px 10px;
+    gap: 10px;
+    padding: 18px 12px;
     font-size: 16px;
+    flex-shrink: 0;
   }
 
+  /* CLOSED STATE */
   .mission-dropdown-menu {
-    position: static;
+    position: static !important;
+    display: none !important;
 
     width: 100%;
-    max-height: 0;
-    overflow: hidden;
+    height: auto !important;
+    max-height: none !important;
 
     padding: 0;
     margin: 0;
 
-    border: none;
-    border-radius: 10px;
-    box-shadow: none;
-
-    background: #f6f8f4;
+    overflow: visible !important;
 
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 
-    transform: none;
-
-    transition:
-      max-height .3s ease,
-      opacity .25s ease,
-      padding .3s ease;
+    transform: none !important;
+    box-shadow: none;
   }
 
+  /* OPEN STATE */
   .mission-dropdown-menu.show {
-    max-height: 180px;
-    padding: 8px;
+    display: flex !important;
+    flex-direction: column;
+    gap: 5px;
+
+    width: 100%;
+    height: auto !important;
+    max-height: none !important;
+
+    padding: 10px;
+    margin: 5px 0 12px;
+
+    overflow: visible !important;
+
+    background: #f3f7f1;
+    border: 1px solid #e5ece2;
+    border-radius: 16px;
 
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-
-    transform: none;
   }
 
-  .mission-dropdown-item {
+  /* ALL FIVE MISSION LINKS */
+  .mission-dropdown-menu.show .mission-dropdown-item {
+    display: flex !important;
+    align-items: center;
     justify-content: flex-start;
-    padding: 13px;
+    gap: 13px;
+
+    width: 100%;
+    min-height: 90px;
+    height: auto;
+
+    padding: 17px 14px;
+    margin: 0;
+
+    flex: 0 0 auto;
+    box-sizing: border-box;
+
+    white-space: normal;
+    overflow: visible;
+
+    border-bottom: 1px solid #e5ebe3;
   }
 
-  .mission-dropdown-item:hover {
+  .mission-dropdown-menu.show .mission-dropdown-item:last-child {
+    border-bottom: none;
+  }
+
+  .mission-dropdown-menu.show .mission-dropdown-item > span:nth-child(2) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .mission-dropdown-menu.show .mission-dropdown-item strong {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .mission-dropdown-menu.show .mission-dropdown-item small {
+    font-size: 11px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .mission-dropdown-menu.show .mission-dropdown-item:hover {
     transform: none;
+    background: #eaf1e8;
   }
 
 }
+
+
+/* =========================================
+   MOBILE NAVIGATION SCROLL
+========================================= */
+
+@media (max-width: 680px) {
+
+  .nav-links.open {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+    max-height: calc(100dvh - 72px);
+
+    padding: 16px 20px 25px;
+    gap: 8px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    background: #fff;
+    z-index: 9999;
+  }
+
+  .nav-links.open > a,
+  .nav-links.open > .mission-dropdown {
+    flex-shrink: 0;
+  }
+
+  .nav-links.open > .btn {
+    width: 100%;
+    justify-content: center;
+    margin-top: 12px;
+    flex-shrink: 0;
+  }
+
+}
+
+
+
 
 
 .mission-dropdown-icon {
@@ -3866,3 +3974,120 @@ img {
   width: 22px;
   height: 22px;
 }
+
+
+
+/* =========================================
+   MOBILE NAVIGATION - FINAL RESPONSIVE FIX
+========================================= */
+
+@media (max-width: 900px) {
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+  }
+
+  .nav-wrap {
+    position: relative;
+  }
+
+  .nav-links.open {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    max-height: calc(100dvh - 72px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 5px;
+
+    padding: 18px 20px 25px;
+
+    background: #fff;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    box-shadow: 0 20px 35px rgba(15, 55, 36, .12);
+  }
+
+  /* Let the navigation scroll as one complete panel */
+  .nav-links.open > a,
+  .nav-links.open > .mission-dropdown {
+    flex-shrink: 0;
+  }
+
+  /* Keep the mission dropdown expanded naturally */
+  .nav-links.open .mission-dropdown-menu.show {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Full-width donate button */
+  .nav-links.open > .btn {
+    width: 100%;
+    margin-top: 12px;
+    flex-shrink: 0;
+  }
+
+}
+
+
+/* MOBILE MISSION MENU - FINAL OVERRIDE */
+
+@media screen and (max-width: 900px) {
+
+  .nav-links.open {
+    display: flex !important;
+    flex-direction: column !important;
+
+    max-height: calc(100dvh - 100px) !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    padding-bottom: 25px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-links.open .mission-dropdown {
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    height: auto !important;
+    flex-shrink: 0 !important;
+
+    overflow: visible !important;
+  }
+
+  .nav-links.open .mission-dropdown-menu.show {
+    display: flex !important;
+    flex-direction: column !important;
+
+    height: auto !important;
+    max-height: none !important;
+
+    overflow: visible !important;
+  }
+
+  .nav-links.open .mission-dropdown-item {
+    display: flex !important;
+    min-height: 90px !important;
+    height: auto !important;
+    flex-shrink: 0 !important;
+  }
+
+}
+
