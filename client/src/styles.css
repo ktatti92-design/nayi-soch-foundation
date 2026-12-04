@@ -3626,3 +3626,243 @@ img {
   }
 
 }
+
+
+
+/* =========================================
+   OUR MISSIONS DROPDOWN
+========================================= */
+
+.mission-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mission-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 12px 0;
+
+  border: none;
+  background: transparent;
+
+  color: #53635a;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+
+  cursor: pointer;
+  transition: color .25s ease;
+}
+
+.mission-dropdown-trigger:hover,
+.mission-dropdown-trigger:focus-visible {
+  color: #164d38;
+}
+
+.dropdown-arrow {
+  transition: transform .25s ease;
+}
+
+.dropdown-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+
+/* DROPDOWN PANEL */
+
+.mission-dropdown-menu {
+  position: absolute;
+  z-index: 1000;
+
+  top: calc(100% + 12px);
+  left: 50%;
+
+  width: 340px;
+  padding: 10px;
+
+  background: #ffffff;
+
+  border: 1px solid #e7eee7;
+  border-radius: 14px;
+
+  box-shadow: 0 18px 45px rgba(15, 55, 36, .13);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translate(-50%, 10px);
+
+  transition:
+    opacity .25s ease,
+    visibility .25s ease,
+    transform .25s ease;
+}
+
+
+/* OPEN DROPDOWN */
+
+.mission-dropdown-menu.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translate(-50%, 0);
+}
+
+
+/* DROPDOWN ITEM */
+
+.mission-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px;
+
+  color: #164d38;
+  text-decoration: none;
+
+  border-radius: 9px;
+
+  transition:
+    background .25s ease,
+    transform .25s ease;
+}
+
+.mission-dropdown-item:hover {
+  background: #f0f5ef;
+  transform: translateX(3px);
+}
+
+.mission-dropdown-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #164d38;
+  background: #eaf1e8;
+
+  border-radius: 11px;
+}
+
+.mission-dropdown-item > span:nth-child(2) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mission-dropdown-item strong {
+  color: #173e2e;
+  font-size: 13px;
+}
+
+.mission-dropdown-item small {
+  color: #77857b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.mission-dropdown-item > svg:last-child {
+  color: #a38c5b;
+}
+
+
+/* =========================================
+   MOBILE DROPDOWN
+========================================= */
+
+@media (max-width: 850px) {
+
+  .mission-dropdown {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mission-dropdown-trigger {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 10px;
+    font-size: 16px;
+  }
+
+  .mission-dropdown-menu {
+    position: static;
+
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 10px;
+    box-shadow: none;
+
+    background: #f6f8f4;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: none;
+
+    transition:
+      max-height .3s ease,
+      opacity .25s ease,
+      padding .3s ease;
+  }
+
+  .mission-dropdown-menu.show {
+    max-height: 180px;
+    padding: 8px;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: none;
+  }
+
+  .mission-dropdown-item {
+    justify-content: flex-start;
+    padding: 13px;
+  }
+
+  .mission-dropdown-item:hover {
+    transform: none;
+  }
+
+}
+
+
+.mission-dropdown-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #176044;
+  background: #edf3e9;
+  border-radius: 12px;
+}
+
+.mission-dropdown-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}

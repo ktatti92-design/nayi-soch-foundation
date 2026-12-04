@@ -1,0 +1,955 @@
+
+/* =========================================================
+   ANNA SEVA PAGE
+   Nayi Soch Ki Nayi Udaan Foundation
+========================================================= */
+
+.anna-page {
+  --anna-green: #164d38;
+  --anna-dark: #0c3023;
+  --anna-heading: #173f30;
+  --anna-gold: #c5a15c;
+  --anna-text: #64766b;
+  --anna-cream: #f8f7f0;
+  --anna-light: #eff4eb;
+
+  color: var(--anna-text);
+  overflow: hidden;
+}
+
+.anna-container {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.anna-section {
+  padding: 100px 0;
+}
+
+.anna-eyebrow {
+  display: inline-block;
+  color: #9b8149;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.7px;
+  line-height: 1.8;
+}
+
+/* HERO */
+
+.anna-hero {
+  padding: 85px 0 95px;
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(190, 211, 177, .45),
+      transparent 30%
+    ),
+    linear-gradient(
+      120deg,
+      #f8f8f2,
+      #eef4eb 60%,
+      #e5eddf
+    );
+}
+
+.anna-hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.anna-hero-content h1 {
+  max-width: 680px;
+  margin: 23px 0;
+  color: var(--anna-heading);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(45px, 5.3vw, 70px);
+  font-weight: 500;
+  letter-spacing: -2px;
+  line-height: 1.08;
+}
+
+.anna-hero-content h1 span {
+  display: block;
+  margin-top: 10px;
+  color: #9b8048;
+  font-style: italic;
+}
+
+.anna-hero-description {
+  max-width: 590px;
+  margin-bottom: 17px;
+  color: #5e7064;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.anna-hero-actions,
+.anna-support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.anna-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 49px;
+  padding: 0 23px;
+  border-radius: 50px;
+  background: var(--anna-green);
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 750;
+  transition: .25s ease;
+}
+
+.anna-primary-button:hover {
+  transform: translateY(-3px);
+  background: #0c3828;
+  box-shadow: 0 12px 28px rgba(22, 77, 56, .17);
+}
+
+.anna-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--anna-green);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.anna-text-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.anna-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 38px;
+  color: #6d7d70;
+  font-size: 11px;
+}
+
+.anna-hero-note svg {
+  flex-shrink: 0;
+  color: var(--anna-gold);
+}
+
+/* HERO IMAGE */
+
+.anna-hero-visual {
+  position: relative;
+  padding: 15px;
+}
+
+.anna-hero-image {
+  position: relative;
+  height: 450px;
+  overflow: hidden;
+  border-radius: 170px 170px 25px 25px;
+  background: #dfe8d9;
+  box-shadow: 0 25px 65px rgba(31, 64, 43, .14);
+}
+
+.anna-hero-image img,
+.anna-story-image img,
+.anna-approach-image img,
+.anna-volunteer-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.anna-image-caption {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 13px;
+  background: rgba(255,255,255,.94);
+  color: var(--anna-green);
+  backdrop-filter: blur(12px);
+}
+
+.anna-image-caption div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.anna-image-caption strong {
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+.anna-image-caption span {
+  color: #718075;
+  font-size: 10px;
+}
+
+.anna-floating-note {
+  position: absolute;
+  top: 50px;
+  right: -5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 17px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 12px 35px rgba(20, 50, 31, .12);
+  color: var(--anna-green);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+/* INTRODUCTION */
+
+.anna-intro {
+  background: #fff;
+}
+
+.anna-intro-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 80px;
+}
+
+.anna-intro-heading h2,
+.anna-section-heading h2,
+.anna-story-copy h3,
+.anna-approach-heading h2,
+.anna-volunteer-content h2,
+.anna-support-card h2,
+.anna-closing-section h2 {
+  margin: 17px 0;
+  color: var(--anna-heading);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(33px, 3.8vw, 47px);
+  font-weight: 500;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.anna-intro-content p {
+  margin-bottom: 18px;
+  color: #65766b;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.anna-intro-content strong {
+  color: var(--anna-green);
+}
+
+/* SECTION HEADING */
+
+.anna-section-heading {
+  max-width: 710px;
+  margin-bottom: 48px;
+}
+
+.anna-section-heading > p {
+  max-width: 650px;
+  margin-top: 16px;
+  color: #6b7b70;
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.anna-section-heading.centered {
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.anna-section-heading.centered > p {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* WHY SECTION */
+
+.anna-why-section {
+  background: var(--anna-cream);
+}
+
+.anna-story-grid {
+  display: grid;
+  grid-template-columns: .95fr 1.05fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.anna-story-image {
+  height: 470px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #e3eadf;
+}
+
+.anna-story-image img {
+  transition: transform .6s ease;
+}
+
+.anna-story-image:hover img {
+  transform: scale(1.04);
+}
+
+.anna-story-copy h3 {
+  margin-bottom: 22px;
+  font-size: 35px;
+}
+
+.anna-story-copy > p {
+  margin-bottom: 16px;
+  color: #69796d;
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.anna-quote {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 27px;
+  padding: 20px;
+  border-left: 3px solid var(--anna-gold);
+  border-radius: 0 12px 12px 0;
+  background: #fff;
+  color: var(--anna-green);
+}
+
+.anna-quote svg {
+  flex-shrink: 0;
+}
+
+.anna-quote p {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* SERVICE CARDS */
+
+.anna-services-section {
+  background: #fff;
+}
+
+.anna-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 19px;
+}
+
+.anna-service-card {
+  position: relative;
+  min-height: 260px;
+  padding: 30px 26px;
+  overflow: hidden;
+  border: 1px solid #e8ece3;
+  border-radius: 16px;
+  background: #fff;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.anna-service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(26, 63, 42, .08);
+}
+
+.anna-service-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #edf4e9;
+  color: var(--anna-green);
+}
+
+.anna-service-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.anna-card-number {
+  position: absolute;
+  top: 29px;
+  right: 25px;
+  color: #d5dfd2;
+  font-family: Georgia, serif;
+  font-size: 21px;
+}
+
+.anna-service-card h3 {
+  margin: 22px 0 12px;
+  color: var(--anna-heading);
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.anna-service-card p {
+  margin: 0;
+  color: #718075;
+  font-size: 12px;
+  line-height: 1.95;
+}
+
+/* APPROACH */
+
+.anna-approach-section {
+  background: #f1f5ed;
+}
+
+.anna-approach-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 75px;
+}
+
+.anna-approach-heading > p {
+  margin-bottom: 25px;
+  color: #68796d;
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.anna-approach-image {
+  height: 300px;
+  overflow: hidden;
+  border-radius: 17px;
+  background: #dce6d8;
+}
+
+.anna-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.anna-step {
+  display: flex;
+  gap: 20px;
+  padding: 23px;
+  border: 1px solid #e5eadf;
+  border-radius: 13px;
+  background: #fff;
+  transition: transform .2s ease;
+}
+
+.anna-step:hover {
+  transform: translateX(5px);
+}
+
+.anna-step-number {
+  flex-shrink: 0;
+  color: #b3985e;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.anna-step-content h3 {
+  margin: 0 0 9px;
+  color: var(--anna-heading);
+  font-family: Georgia, serif;
+  font-size: 18px;
+}
+
+.anna-step-content p {
+  margin: 0;
+  color: #718075;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* VALUES */
+
+.anna-values-section {
+  background: #fff;
+}
+
+.anna-values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.anna-value-card {
+  padding: 27px 22px;
+  border: 1px solid #e8ece4;
+  border-radius: 15px;
+  background: #fbfcf9;
+  transition: .25s ease;
+}
+
+.anna-value-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(20, 55, 33, .07);
+}
+
+.anna-value-card > svg {
+  width: 28px;
+  height: 28px;
+  color: var(--anna-green);
+}
+
+.anna-value-card h3 {
+  margin: 19px 0 10px;
+  color: var(--anna-heading);
+  font-family: Georgia, serif;
+  font-size: 18px;
+}
+
+.anna-value-card p {
+  margin: 0;
+  color: #718075;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+/* VOLUNTEERS */
+
+.anna-volunteer-section {
+  background: var(--anna-cream);
+}
+
+.anna-volunteer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.anna-volunteer-image {
+  height: 440px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #dce6d8;
+}
+
+.anna-volunteer-content h2 {
+  margin-bottom: 22px;
+}
+
+.anna-volunteer-content > p {
+  margin-bottom: 16px;
+  color: #68796d;
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.anna-volunteer-content .anna-primary-button {
+  margin-top: 15px;
+}
+
+/* SUPPORT */
+
+.anna-support-section {
+  padding: 70px 0 100px;
+  background: #fff;
+}
+
+.anna-support-card {
+  padding: 65px 9%;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(191, 212, 173, .16),
+      transparent 32%
+    ),
+    linear-gradient(130deg, #153f2e, #0b2c20);
+  text-align: center;
+  color: #fff;
+}
+
+.anna-support-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 19px;
+  color: #e1c27b;
+}
+
+.anna-support-card .anna-eyebrow {
+  color: #e0c27a;
+}
+
+.anna-support-card h2 {
+  max-width: 750px;
+  margin: 17px auto;
+  color: #fff;
+}
+
+.anna-support-card > p {
+  max-width: 760px;
+  margin: 15px auto;
+  color: #d1dfd4;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.anna-support-card .anna-support-note {
+  color: #b4c4b8;
+  font-size: 11px;
+}
+
+.anna-support-actions {
+  justify-content: center;
+}
+
+.anna-support-card .anna-primary-button {
+  background: #e0c27a;
+  color: #173e2d;
+}
+
+.anna-support-card .anna-primary-button:hover {
+  background: #f0d99d;
+}
+
+.anna-light-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 47px;
+  padding: 0 22px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 50px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.anna-light-button:hover {
+  background: rgba(255,255,255,.13);
+}
+
+/* CLOSING */
+
+.anna-closing-section {
+  padding: 80px 0;
+  background: #f0f5ed;
+  text-align: center;
+}
+
+.anna-closing-section .anna-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.anna-closing-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--anna-green);
+  box-shadow: 0 8px 25px rgba(30, 65, 43, .08);
+}
+
+.anna-closing-section h2 {
+  max-width: 760px;
+  margin: 17px auto;
+}
+
+.anna-closing-section p {
+  max-width: 700px;
+  margin: 10px auto;
+  color: #6b7b70;
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.anna-closing-section > .anna-container > span:last-child {
+  margin-top: 20px;
+  color: var(--anna-green);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+  .anna-hero-grid,
+  .anna-intro-grid,
+  .anna-story-grid,
+  .anna-approach-grid,
+  .anna-volunteer-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .anna-hero {
+    padding: 70px 0;
+  }
+
+  .anna-hero-image {
+    height: 420px;
+  }
+
+  .anna-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .anna-values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .anna-intro-grid {
+    gap: 20px;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .anna-container {
+    width: calc(100% - 34px);
+  }
+
+  .anna-section {
+    padding: 65px 0;
+  }
+
+  .anna-hero {
+    padding: 52px 0 60px;
+  }
+
+  .anna-hero-grid {
+    gap: 25px;
+  }
+
+  .anna-hero-content h1 {
+    margin: 18px 0;
+    font-size: clamp(39px, 10.5vw, 52px);
+    letter-spacing: -1.5px;
+  }
+
+  .anna-hero-description {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .anna-hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .anna-hero-note {
+    align-items: flex-start;
+    margin-top: 25px;
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  .anna-hero-visual {
+    padding: 7px;
+  }
+
+  .anna-hero-image {
+    height: 340px;
+    border-radius: 130px 130px 18px 18px;
+  }
+
+  .anna-image-caption {
+    right: 9px;
+    bottom: 9px;
+    left: 9px;
+    padding: 13px;
+  }
+
+  .anna-image-caption strong {
+    font-size: 14px;
+  }
+
+  .anna-floating-note {
+    top: 30px;
+    right: -3px;
+    padding: 11px 13px;
+    font-size: 9px;
+  }
+
+  .anna-intro-heading h2,
+  .anna-section-heading h2,
+  .anna-story-copy h3,
+  .anna-approach-heading h2,
+  .anna-volunteer-content h2,
+  .anna-support-card h2,
+  .anna-closing-section h2 {
+    font-size: 34px;
+    letter-spacing: -.7px;
+  }
+
+  .anna-intro-content p,
+  .anna-story-copy > p,
+  .anna-volunteer-content > p {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .anna-story-grid {
+    gap: 28px;
+  }
+
+  .anna-story-image {
+    height: 310px;
+  }
+
+  .anna-quote p {
+    font-size: 14px;
+  }
+
+  .anna-services-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .anna-service-card {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .anna-service-card h3 {
+    font-size: 19px;
+  }
+
+  .anna-service-card p {
+    font-size: 11px;
+  }
+
+  .anna-section-heading {
+    margin-bottom: 30px;
+  }
+
+  .anna-approach-grid {
+    gap: 30px;
+  }
+
+  .anna-approach-image {
+    height: 250px;
+  }
+
+  .anna-step {
+    gap: 13px;
+    padding: 17px;
+  }
+
+  .anna-step-number {
+    font-size: 18px;
+  }
+
+  .anna-step-content h3 {
+    font-size: 16px;
+  }
+
+  .anna-step-content p {
+    font-size: 11px;
+  }
+
+  .anna-values-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .anna-value-card {
+    padding: 22px;
+  }
+
+  .anna-value-card p {
+    font-size: 11px;
+  }
+
+  .anna-volunteer-grid {
+    gap: 28px;
+  }
+
+  .anna-volunteer-image {
+    height: 300px;
+  }
+
+  .anna-support-section {
+    padding: 45px 0 65px;
+  }
+
+  .anna-support-card {
+    padding: 42px 20px;
+    border-radius: 17px;
+  }
+
+  .anna-support-card > p {
+    font-size: 11px;
+  }
+
+  .anna-support-actions {
+    align-items: center;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .anna-closing-section {
+    padding: 60px 0;
+  }
+
+  .anna-closing-section p {
+    font-size: 12px;
+  }
+
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+
+  .anna-container {
+    width: calc(100% - 26px);
+  }
+
+  .anna-hero-content h1 {
+    font-size: 36px;
+  }
+
+  .anna-primary-button {
+    padding: 0 16px;
+    font-size: 11px;
+  }
+
+  .anna-floating-note {
+    font-size: 8px;
+  }
+
+}

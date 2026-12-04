@@ -6,6 +6,10 @@ import {
 } from 'react-router-dom'
 
 import {
+  HeartHandshake,
+} from 'lucide-react'
+
+import {
   Heart,
   Menu,
   X,
@@ -14,6 +18,10 @@ import {
   BookOpen,
   PawPrint,
   Droplets,
+  ChevronDown,
+  Utensils,
+  Soup,
+
 } from 'lucide-react'
 
 import {
@@ -26,13 +34,18 @@ import { organisation } from './content'
 
 
 
+
+
+
 // ============================================================
-// RESPONSIVE HEADER
+// RESPONSIVE HEADER WITH MISSIONS DROPDOWN
 // ============================================================
 
 export function Header() {
 
   const [open, setOpen] = useState(false);
+  const [missionOpen, setMissionOpen] = useState(false);
+
 
   const [isMobile, setIsMobile] = useState(false);
 
@@ -42,12 +55,12 @@ export function Header() {
 
 
   // NAVIGATION LINKS
+  // Our Missions is intentionally removed from this array.
 
   const links = [
   ['Home', '/'],
   ['About', '/about'],
-  ['Our Missions', '/missions'],
-  ['Gaushala', '/gaushala'],
+  
   ['Transparency', '/transparency'],
   ['Get Involved', '/get-involved'],
 ];
@@ -82,10 +95,13 @@ export function Header() {
   }, []);
 
 
-  // CLOSE MENU AFTER NAVIGATION
+  // CLOSE ALL MENUS AFTER NAVIGATION
 
   useEffect(() => {
+
     setOpen(false);
+    setMissionOpen(false);
+
   }, [location.pathname]);
 
 
@@ -99,7 +115,10 @@ export function Header() {
         headerRef.current &&
         !headerRef.current.contains(event.target)
       ) {
+
         setOpen(false);
+        setMissionOpen(false);
+
       }
 
     };
@@ -110,23 +129,28 @@ export function Header() {
     );
 
     return () => {
+
       document.removeEventListener(
         'pointerdown',
         handleOutsideClick
       );
+
     };
 
   }, []);
 
 
-  // CLOSE MENU WITH ESCAPE
+  // CLOSE MENUS WITH ESCAPE KEY
 
   useEffect(() => {
 
     const handleEscape = (event) => {
 
       if (event.key === 'Escape') {
+
         setOpen(false);
+        setMissionOpen(false);
+
       }
 
     };
@@ -137,32 +161,39 @@ export function Header() {
     );
 
     return () => {
+
       document.removeEventListener(
         'keydown',
         handleEscape
       );
+
     };
 
   }, []);
 
 
-  // TOGGLE MENU
+  // TOGGLE MOBILE MENU
 
   const toggleMenu = () => {
+
     setOpen(previous => !previous);
+
+    setMissionOpen(false);
+
   };
 
 
-  // CLOSE MENU
+  // CLOSE ALL MENUS
 
   const closeMenu = () => {
+
     setOpen(false);
+    setMissionOpen(false);
+
   };
 
 
-  // IMPORTANT:
-  // On mobile, completely remove the navigation from
-  // the DOM when the menu is closed.
+  // MOBILE NAVIGATION VISIBILITY
 
   const showNavigation = !isMobile || open;
 
@@ -177,7 +208,7 @@ export function Header() {
       <div className="container nav-wrap">
 
 
-        {/* LOGO */}
+        {/* FOUNDATION LOGO */}
 
         <Link
           to="/"
@@ -204,7 +235,7 @@ export function Header() {
         </Link>
 
 
-        {/* MOBILE HAMBURGER */}
+        {/* MOBILE HAMBURGER BUTTON */}
 
         <button
           type="button"
@@ -228,7 +259,7 @@ export function Header() {
         </button>
 
 
-        {/* NAVIGATION */}
+        {/* MAIN NAVIGATION */}
 
         {showNavigation && (
 
@@ -241,26 +272,211 @@ export function Header() {
             }
           >
 
-            {links.map(([label, path]) => (
 
-              <NavLink
-                key={path}
-                to={path}
-                end
-                onClick={closeMenu}
-                className={({ isActive }) =>
-                  isActive ? 'active' : ''
-                }
-              >
+            {/* HOME AND ABOUT */}
 
-                {label}
+           
+{/* HOME AND ABOUT */}
 
-              </NavLink>
+{links.slice(0, 2).map(([label, path]) => (
 
-            ))}
+  <NavLink
+    key={path}
+    to={path}
+    end
+    onClick={closeMenu}
+    className={({ isActive }) =>
+      isActive ? 'active' : ''
+    }
+  >
+    {label}
+  </NavLink>
+
+))}
 
 
-            {/* DONATE */}
+{/* OUR MISSIONS DROPDOWN */}
+
+<div className="mission-dropdown">
+
+  <button
+    type="button"
+    className="mission-dropdown-trigger"
+    onClick={() => setMissionOpen(previous => !previous)}
+    aria-expanded={missionOpen}
+  >
+
+    Our Missions
+
+    <ChevronDown
+      size={16}
+      className={
+        missionOpen
+          ? 'dropdown-arrow rotated'
+          : 'dropdown-arrow'
+      }
+    />
+
+  </button>
+
+
+  <div
+    className={
+      missionOpen
+        ? 'mission-dropdown-menu show'
+        : 'mission-dropdown-menu'
+    }
+  >
+
+    {/* EDUCATION PAGE */}
+
+    <NavLink
+      to="/missions/education"
+      className="mission-dropdown-item"
+      onClick={closeMenu}
+    >
+
+      <BookOpen size={20} />
+
+      <span>
+        <strong>Education for All</strong>
+        <small>Learning and a brighter future</small>
+      </span>
+
+      <ArrowUpRight size={15} />
+
+    </NavLink>
+
+
+    {/* CLEANLINESS PAGE */}
+
+    <NavLink
+      to="/missions/cleanliness"
+      className="mission-dropdown-item"
+      onClick={closeMenu}
+    >
+
+      <Droplets size={20} />
+
+      <span>
+        <strong>Clean Ganga and Yamuna</strong>
+        <small>Protect rivers and our environment</small>
+      </span>
+
+      <ArrowUpRight size={15} />
+
+    </NavLink>
+
+    {/* GAUSHALA SEVA PAGE */}
+
+<NavLink
+  to="/missions/gaushala-seva"
+  className={({ isActive }) =>
+    isActive
+      ? 'mission-dropdown-item active'
+      : 'mission-dropdown-item'
+  }
+  onClick={closeMenu}
+>
+  <PawPrint size={20} />
+
+  <span className="mission-dropdown-text">
+    <strong>Gaushala Seva</strong>
+    <small>Compassionate care and protection for cows</small>
+  </span>
+
+  <ArrowUpRight size={16} />
+</NavLink>
+
+
+{/* ANNA SEVA */}
+
+<NavLink
+  to="/missions/anna-seva"
+  className={({ isActive }) =>
+    isActive
+      ? 'mission-dropdown-item active'
+      : 'mission-dropdown-item'
+  }
+  onClick={closeMenu}
+>
+  <span className="mission-dropdown-icon">
+    <Soup size={20}  />
+  </span>
+
+  <span className="mission-dropdown-text">
+    <strong>Anna Seva</strong>
+
+    <small>
+      Food nourishment service to humanity
+    </small>
+  </span>
+
+  <ArrowUpRight size={16} />
+</NavLink>
+
+
+{/* HELPING HAND */}
+
+<NavLink
+  to="/missions/helping-hand"
+  className={({ isActive }) =>
+    isActive
+      ? 'mission-dropdown-item active'
+      : 'mission-dropdown-item'
+  }
+  onClick={closeMenu}
+>
+  <span className="mission-dropdown-icon">
+    <HeartHandshake size={22} strokeWidth={1.8} />
+  </span>
+
+  <span className="mission-dropdown-text">
+    <strong>Helping Hand</strong>
+
+    <small>
+      community support and care for people in need
+    </small>
+  </span>
+
+  <ArrowUpRight size={16} />
+</NavLink>
+
+
+
+
+    </div>
+
+  
+
+</div>
+
+
+{/* REMAINING LINKS */}
+
+{links.slice(2).map(([label, path]) => (
+
+  <NavLink
+    key={path}
+    to={path}
+    end
+    onClick={closeMenu}
+    className={({ isActive }) =>
+      isActive ? 'active' : ''
+    }
+  >
+    {label}
+  </NavLink>
+
+))}
+
+
+
+
+           
+
+
+            {/* DONATE BUTTON */}
 
             <Link
               className="btn btn-small"
@@ -276,6 +492,7 @@ export function Header() {
 
             </Link>
 
+
           </nav>
 
         )}
@@ -287,6 +504,7 @@ export function Header() {
   );
 
 }
+
 
 
 
@@ -361,9 +579,9 @@ export function Footer() {
             Our Missions
           </Link>
 
-          <Link to="/gaushala">
-            Gaushala
-          </Link>
+          <Link to="/missions/gaushala">
+  Gaushala Seva
+</Link>
 
           <Link to="/transparency">
             Transparency

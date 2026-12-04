@@ -1,6 +1,7 @@
 
 import React from "react";
 
+
 import {
   Routes,
   Route,
@@ -51,6 +52,10 @@ import {
 
 import api from "./api";
 import Education from './pages/Education';
+import Cleanliness from './pages/Cleanliness';
+import GaushalaSeva from './pages/GaushalaSeva';
+import AnnaSeva from './pages/AnnaSeva';
+import HelpingHand from './pages/HelpingHand'
 
 
 // ============================================================
@@ -2138,13 +2143,6 @@ function NotFoundPage() {
 }
 
 
-
-
-// ============================================================
-// MAIN APP COMPONENT
-// ============================================================
-
-
 // ============================================================
 // MAIN APP COMPONENT AND ROUTES
 // ============================================================
@@ -2175,22 +2173,40 @@ function App() {
         />
 
         <Route
-          path="/our-missions"
-          element={<Navigate to="/missions" replace />}
-        />
+  path="/missions/cleanliness"
+  element={<Cleanliness />}
+/>
+
+<Route
+  path="/missions/helping-hand"
+  element={<HelpingHand />}
+/>
+
+        <Route
+  path="/missions"
+  element={<Navigate to="/missions/education" replace />}
+/>
 
         {/* INDIVIDUAL MISSION */}
         <Route
           path="/missions/:slug"
           element={<MissionDetailPage />}
         />
+
+        <Route
+  path="/missions/gaushala-seva"
+  element={<GaushalaSeva />}
+/>
+
+<Route
+  path="/missions/anna-seva"
+  element={<AnnaSeva />}
+/>
+
+
         <Route path="/missions/education"element={<Education />}/>
 
-        {/* GAUSHALA */}
-        <Route
-          path="/gaushala"
-          element={<GaushalaPage />}
-        />
+      
 
         {/* TRANSPARENCY */}
         <Route
