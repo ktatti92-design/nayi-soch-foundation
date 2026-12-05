@@ -8,7 +8,7 @@ import {
   Link,
   useParams,
   Navigate,
-  useNavigate,
+  useLocation,
 } from "react-router-dom";
 
 import { motion } from "framer-motion";
@@ -22,15 +22,12 @@ import {
   Leaf,
   PawPrint,
   ShieldCheck,
-  Users,
   HandHeart,
   CheckCircle2,
-  MapPin,
   Sprout,
 } from "lucide-react";
 
 import {
-  useEffect,
   useState,
 } from "react";
 
@@ -56,6 +53,8 @@ import Cleanliness from './pages/Cleanliness';
 import GaushalaSeva from './pages/GaushalaSeva';
 import AnnaSeva from './pages/AnnaSeva';
 import HelpingHand from './pages/HelpingHand'
+import AdminLogin from './admin/AdminLogin'
+import AdminPanel from './admin/AdminPanel'
 
 
 // ============================================================
@@ -1850,6 +1849,31 @@ function TransparencyPage() {
 // ============================================================
 
 function GetInvolvedPage() {
+  const [form, setForm] = useState({
+    name: '', email: '', phone: '', interest: 'General volunteering', availability: 'Flexible', message: '',
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [success, setSuccess] = useState('');
+  const [error, setError] = useState('');
+
+  const updateField = (field, value) => setForm((current) => ({ ...current, [field]: value }));
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setSubmitting(true);
+    setSuccess('');
+    setError('');
+    try {
+      const response = await api.post('/volunteers', form);
+      setSuccess(response.data.message || 'Thank you. Your application has been received.');
+      setForm({ name: '', email: '', phone: '', interest: 'General volunteering', availability: 'Flexible', message: '' });
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || 'We could not submit your application. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <DestinationPage
       eyebrow="Become a Part of Our Journey"
@@ -1859,175 +1883,204 @@ function GetInvolvedPage() {
       <div className="home-help-grid">
         <article className="home-help-card">
           <BookOpen size={28} />
-
           <h3>Education Volunteers</h3>
-
-          <p>
-            Teachers, students and education professionals
-            can share ideas about learning support,
-            educational resources and student development.
-          </p>
+          <p>Teachers, students and education professionals can share ideas about learning support, educational resources and student development.</p>
         </article>
-
         <article className="home-help-card">
           <Leaf size={28} />
-
           <h3>Environmental Volunteers</h3>
-
-          <p>
-            People interested in nature and conservation
-            can explore opportunities related to
-            environmental awareness and community
-            participation.
-          </p>
+          <p>People interested in nature and conservation can explore opportunities related to environmental awareness and community participation.</p>
         </article>
-
         <article className="home-help-card">
           <PawPrint size={28} />
-
           <h3>Animal Care Professionals</h3>
-
-          <p>
-            Veterinarians and people with relevant
-            animal-care experience can contribute
-            knowledge about responsible animal welfare.
-          </p>
+          <p>Veterinarians and people with relevant animal-care experience can contribute knowledge about responsible animal welfare.</p>
         </article>
       </div>
 
-      <div className="about-statement">
-        <h3>Interested in participating?</h3>
+      <div className="get-involved-form-layout">
+        <div className="get-involved-form-copy">
+          <span className="eyebrow">TAKE THE NEXT STEP</span>
+          <h2 className="editorial-heading">Tell us how you would like to contribute.</h2>
+          <p>Share a few details about yourself, the area that interests you and when you may be available. The Foundation team can review your application and contact you about suitable opportunities.</p>
+          <ul className="rich-list">
+            <li><CheckCircle2 /> You can express interest in volunteering, professional support or community partnerships.</li>
+            <li><CheckCircle2 /> Your application is sent directly to the Foundation's admin panel.</li>
+            <li><CheckCircle2 /> Submitting this form does not create any financial commitment.</li>
+          </ul>
+        </div>
 
-        <p>
-          Send us a message describing your experience
-          and the area in which you would like to contribute.
-        </p>
-
-        <Link to="/contact" className="btn">
-          Contact the Foundation
-          <ArrowRight size={17} />
-        </Link>
+        <form className="form-card get-involved-form" onSubmit={handleSubmit}>
+          <h3>Get Involved</h3>
+          <p className="form-intro">All fields marked with * are required.</p>
+          <div className="form-two-fields">
+            <label>Full name *<input type="text" value={form.name} onChange={(event) => updateField('name', event.target.value)} placeholder="Your name" maxLength="120" required /></label>
+            <label>Email address *<input type="email" value={form.email} onChange={(event) => updateField('email', event.target.value)} placeholder="you@example.com" maxLength="180" required /></label>
+          </div>
+          <div className="form-two-fields">
+            <label>Phone number<input type="tel" value={form.phone} onChange={(event) => updateField('phone', event.target.value)} placeholder="Your contact number" maxLength="40" /></label>
+            <label>Area of interest *
+              <select value={form.interest} onChange={(event) => updateField('interest', event.target.value)} required>
+                <option>General volunteering</option>
+                <option>Education and learning support</option>
+                <option>River cleanliness and environment</option>
+                <option>Gaushala and animal welfare</option>
+                <option>Anna Seva and food support</option>
+                <option>Helping Hand and community support</option>
+                <option>Professional or institutional partnership</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </div>
+          <label>Availability
+            <select value={form.availability} onChange={(event) => updateField('availability', event.target.value)}>
+              <option>Flexible</option><option>Weekdays</option><option>Weekends</option><option>Occasional events</option><option>Remote / online</option>
+            </select>
+          </label>
+          <label>Tell us about your skills or ideas<textarea rows="4" maxLength="3000" value={form.message} onChange={(event) => updateField('message', event.target.value)} placeholder="How would you like to help?" /></label>
+          {success && <p className="success-msg" role="status">{success}</p>}
+          {error && <p className="error-msg" role="alert">{error}</p>}
+          <button className="btn get-involved-submit" type="submit" disabled={submitting}>{submitting ? 'Submitting…' : 'Send my application'} <ArrowRight size={17} /></button>
+          <small>Your information will be used by the Foundation to respond to your application.</small>
+        </form>
       </div>
     </DestinationPage>
   );
 }
-
 
 // ============================================================
 // DONATE PAGE
 // ============================================================
 
 function DonatePage() {
+  const [form, setForm] = useState({ name: '', email: '', phone: '', amount: '', mission: 'general', message: '', anonymous: false });
+  const [submitting, setSubmitting] = useState(false);
+  const [success, setSuccess] = useState('');
+  const [error, setError] = useState('');
+  const updateField = (field, value) => setForm((current) => ({ ...current, [field]: value }));
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setSubmitting(true);
+    setSuccess('');
+    setError('');
+    try {
+      const response = await api.post('/donations', { ...form, amount: Number(form.amount) });
+      setSuccess(response.data.message || 'Your donation enquiry has been recorded.');
+      setForm({ name: '', email: '', phone: '', amount: '', mission: 'general', message: '', anonymous: false });
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || 'We could not record your donation enquiry. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <DestinationPage
       eyebrow="Support Our Charitable Objectives"
       title="Be a part of positive change."
       description="Your interest in supporting the Foundation's charitable objectives is appreciated. We believe every contribution must be handled responsibly."
     >
-      <div className="two-col">
-        <div>
+      <div className="donate-enquiry-layout">
+        <div className="donate-enquiry-copy">
           <h2>Where Your Support May Be Directed</h2>
-
-          <p>
-            The Foundation's charitable objectives include
-            education, river cleanliness, animal welfare
-            and other areas of public benefit.
-          </p>
-
-          <p>
-            Support may be considered for general charitable
-            purposes or specific initiatives, subject to
-            the Foundation's requirements and available
-            programme plans.
-          </p>
-
-          <h3>Important Information</h3>
-
-          <p>
-            Online payments are not enabled in this
-            website version. Please do not transfer
-            funds to personal accounts or rely on
-            unofficial payment instructions.
-          </p>
+          <p>The Foundation's charitable objectives include education, river cleanliness, animal welfare and other areas of public benefit.</p>
+          <p>Support may be considered for general charitable purposes or specific initiatives, subject to the Foundation's requirements and available programme plans.</p>
+          <div className="notice donate-notice"><strong>Important information</strong><p>Online payments are not enabled on this website. This form records a donation enquiry or pledge only. No money is collected and no payment receipt is generated.</p></div>
+          <p className="small-note">Any 80G tax benefit is subject to valid approval and applicable legal conditions. Please wait for verified contribution instructions from the Foundation.</p>
         </div>
 
-        <div className="panel">
-          <h3>Donation Enquiries</h3>
-
-          <p>
-            Contact the Foundation to request verified
-            contribution instructions and information
-            about the relevant charitable purpose.
-          </p>
-
-          <Link to="/contact" className="btn">
-            Make a Donation Enquiry
-            <ArrowRight size={17} />
-          </Link>
-
-          <p className="small-note">
-            Any 80G tax benefit is subject to valid
-            approval and applicable legal conditions.
-          </p>
-        </div>
+        <form className="form-card donation-form" onSubmit={handleSubmit}>
+          <h3>Donation Enquiry</h3>
+          <p className="form-intro">Share your intended contribution. The Foundation will respond with verified information.</p>
+          <label>Full name *<input type="text" value={form.name} onChange={(event) => updateField('name', event.target.value)} maxLength="120" required /></label>
+          <div className="form-two-fields">
+            <label>Email address *<input type="email" value={form.email} onChange={(event) => updateField('email', event.target.value)} maxLength="180" required /></label>
+            <label>Phone number<input type="tel" value={form.phone} onChange={(event) => updateField('phone', event.target.value)} maxLength="40" /></label>
+          </div>
+          <div className="form-two-fields">
+            <label>Intended contribution (₹) *<input type="number" min="1" step="1" value={form.amount} onChange={(event) => updateField('amount', event.target.value)} placeholder="Enter amount" required /></label>
+            <label>Purpose
+              <select value={form.mission} onChange={(event) => updateField('mission', event.target.value)}>
+                <option value="general">General charitable purposes</option><option value="education">Education</option><option value="rivers">River cleanliness</option><option value="gaushala">Gaushala and animal welfare</option>
+              </select>
+            </label>
+          </div>
+          <label>Message (optional)<textarea rows="3" maxLength="2000" value={form.message} onChange={(event) => updateField('message', event.target.value)} placeholder="Any details you would like to share" /></label>
+          <label className="checkbox-label"><input type="checkbox" checked={form.anonymous} onChange={(event) => updateField('anonymous', event.target.checked)} /> I prefer not to have my name used in public acknowledgements.</label>
+          {success && <p className="success-msg" role="status">{success}</p>}
+          {error && <p className="error-msg" role="alert">{error}</p>}
+          <button className="btn" type="submit" disabled={submitting}>{submitting ? 'Submitting…' : 'Submit donation enquiry'} <Heart size={17} /></button>
+          <small>Submitting this form does not transfer funds. Do not send money to personal accounts or unverified payment links.</small>
+        </form>
       </div>
     </DestinationPage>
   );
 }
-
 
 // ============================================================
 // CONTACT PAGE
 // ============================================================
 
 function ContactPage() {
+  const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
+  const [submitting, setSubmitting] = useState(false);
+  const [success, setSuccess] = useState('');
+  const [error, setError] = useState('');
+  const updateField = (field, value) => setForm((current) => ({ ...current, [field]: value }));
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setSubmitting(true);
+    setSuccess('');
+    setError('');
+    try {
+      const response = await api.post('/contacts', form);
+      setSuccess(response.data.message || 'Thank you. Your message has been received.');
+      setForm({ name: '', email: '', phone: '', subject: '', message: '' });
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || 'We could not send your message. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <DestinationPage
       eyebrow="Get in Touch"
       title="We welcome meaningful conversations."
       description="Contact the Foundation for general enquiries, volunteering interest or potential partnerships."
     >
-      <div className="two-col">
-        <div>
+      <div className="contact-page-layout">
+        <div className="contact-page-copy">
           <h2>Connect With Us</h2>
-
-          <p>
-            Whether you would like to learn more about
-            our charitable objectives, discuss a possible
-            collaboration or express an interest in
-            participating, we welcome your enquiry.
-          </p>
-
-          <p>
-            Official contact details can be added here
-            once the Foundation's email address and
-            telephone number are confirmed.
-          </p>
+          <p>Whether you would like to learn more about our charitable objectives, discuss a possible collaboration or express an interest in participating, we welcome your enquiry.</p>
+          <div className="panel contact-organisation-panel">
+            <h3>Registered Organisation</h3>
+            <p>{organisation?.name || 'Nayi Soch Ki Nayi Udaan Foundation'}</p>
+            <p>{organisation?.registeredOffice || 'Registered office details to be confirmed.'}</p>
+            <p className="small-note">Your message will be available to the authorised administrator in the website dashboard.</p>
+          </div>
+          <Link to="/get-involved" className="btn">Explore Volunteering <ArrowRight size={17} /></Link>
         </div>
 
-        <div className="panel">
-          <h3>Registered Organisation</h3>
-
-          <p>
-            {organisation?.name ||
-              "Nayi Soch Ki Nayi Udaan Foundation"}
-          </p>
-
-          <p>
-            {organisation?.registeredOffice ||
-              "Registered office details to be confirmed."}
-          </p>
-
-          <Link to="/get-involved" className="btn">
-            Explore Volunteering
-            <ArrowRight size={17} />
-          </Link>
-        </div>
+        <form className="form-card contact-form" onSubmit={handleSubmit}>
+          <h3>Send an Enquiry</h3>
+          <div className="form-two-fields">
+            <label>Full name *<input type="text" value={form.name} onChange={(event) => updateField('name', event.target.value)} maxLength="120" required /></label>
+            <label>Email address *<input type="email" value={form.email} onChange={(event) => updateField('email', event.target.value)} maxLength="180" required /></label>
+          </div>
+          <label>Phone number<input type="tel" value={form.phone} onChange={(event) => updateField('phone', event.target.value)} maxLength="40" /></label>
+          <label>Subject<input type="text" value={form.subject} onChange={(event) => updateField('subject', event.target.value)} maxLength="180" placeholder="What is your enquiry about?" /></label>
+          <label>Message *<textarea rows="5" maxLength="3000" value={form.message} onChange={(event) => updateField('message', event.target.value)} required placeholder="Write your message here…" /></label>
+          {success && <p className="success-msg" role="status">{success}</p>}
+          {error && <p className="error-msg" role="alert">{error}</p>}
+          <button className="btn" type="submit" disabled={submitting}>{submitting ? 'Sending…' : 'Send message'} <ArrowRight size={17} /></button>
+        </form>
       </div>
     </DestinationPage>
   );
 }
-
 
 // ============================================================
 // OTHER INITIATIVES PAGE
@@ -2148,118 +2201,34 @@ function NotFoundPage() {
 // ============================================================
 
 function App() {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
   return (
     <>
-      <Header />
-
+      {!isAdminRoute && <Header />}
       <Routes>
-
-        {/* HOMEPAGE */}
-        <Route
-          path="/"
-          element={<Home />}
-        />
-
-        {/* ABOUT */}
-        <Route
-          path="/about"
-          element={<AboutPage />}
-        />
-
-        {/* OUR MISSIONS */}
-        <Route
-          path="/missions"
-          element={<MissionsPage />}
-        />
-
-        <Route
-  path="/missions/cleanliness"
-  element={<Cleanliness />}
-/>
-
-<Route
-  path="/missions/helping-hand"
-  element={<HelpingHand />}
-/>
-
-        <Route
-  path="/missions"
-  element={<Navigate to="/missions/education" replace />}
-/>
-
-        {/* INDIVIDUAL MISSION */}
-        <Route
-          path="/missions/:slug"
-          element={<MissionDetailPage />}
-        />
-
-        <Route
-  path="/missions/gaushala-seva"
-  element={<GaushalaSeva />}
-/>
-
-<Route
-  path="/missions/anna-seva"
-  element={<AnnaSeva />}
-/>
-
-
-        <Route path="/missions/education"element={<Education />}/>
-
-      
-
-        {/* TRANSPARENCY */}
-        <Route
-          path="/transparency"
-          element={<TransparencyPage />}
-        />
-
-        {/* GET INVOLVED */}
-        <Route
-          path="/get-involved"
-          element={<GetInvolvedPage />}
-        />
-
-        <Route
-          path="/volunteer"
-          element={<Navigate to="/get-involved" replace />}
-        />
-
-        {/* DONATE */}
-        <Route
-          path="/donate"
-          element={<DonatePage />}
-        />
-
-        {/* CONTACT */}
-        <Route
-          path="/contact"
-          element={<ContactPage />}
-        />
-
-        {/* OTHER INITIATIVES */}
-        <Route
-          path="/other-initiatives"
-          element={<OtherInitiativesPage />}
-        />
-
-        {/* FOUNDATION JOURNEY */}
-        <Route
-          path="/journey"
-          element={<JourneyPage />}
-        />
-
-        {/* 404 */}
-        <Route
-          path="*"
-          element={<NotFoundPage />}
-        />
-        
-        
-
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/missions" element={<MissionsPage />} />
+        <Route path="/missions/cleanliness" element={<Cleanliness />} />
+        <Route path="/missions/helping-hand" element={<HelpingHand />} />
+        <Route path="/missions/education" element={<Education />} />
+        <Route path="/missions/gaushala-seva" element={<GaushalaSeva />} />
+        <Route path="/missions/anna-seva" element={<AnnaSeva />} />
+        <Route path="/missions/:slug" element={<MissionDetailPage />} />
+        <Route path="/transparency" element={<TransparencyPage />} />
+        <Route path="/get-involved" element={<GetInvolvedPage />} />
+        <Route path="/volunteer" element={<Navigate to="/get-involved" replace />} />
+        <Route path="/donate" element={<DonatePage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/other-initiatives" element={<OtherInitiativesPage />} />
+        <Route path="/journey" element={<JourneyPage />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin/*" element={<AdminPanel />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
-
-      <Footer />
+      {!isAdminRoute && <Footer />}
     </>
   );
 }

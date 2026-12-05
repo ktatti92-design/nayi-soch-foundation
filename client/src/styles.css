@@ -4053,3 +4053,86 @@ img {
   }
 
 }
+
+/* =========================================================
+   CONNECTED PUBLIC FORMS + ADMIN NAVIGATION
+========================================================= */
+.admin-nav-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  padding: 0 15px;
+  border: 1px solid #dce7dc;
+  border-radius: 999px;
+  color: #28553a !important;
+  background: #f8fbf7;
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: .2s ease;
+}
+.admin-nav-login:hover { border-color: #a9c2aa; background: #edf5ec; }
+.get-involved-form-layout,
+.donate-enquiry-layout,
+.contact-page-layout {
+  display: grid;
+  grid-template-columns: .86fr 1.14fr;
+  align-items: start;
+  gap: 58px;
+  margin-top: 64px;
+}
+.get-involved-form-copy { padding-top: 16px; }
+.get-involved-form-copy .editorial-heading { margin-top: 13px; }
+.get-involved-form-copy > p,
+.donate-enquiry-copy > p,
+.contact-page-copy > p {
+  color: #65756a;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.get-involved-form-copy .rich-list { margin-top: 28px; }
+.get-involved-form,
+.donation-form,
+.contact-form { gap: 14px; }
+.form-intro { margin: -3px 0 4px; color: #849187; font-size: 11px; line-height: 1.7; }
+.form-two-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.form-card label { min-width: 0; }
+.form-card label input,
+.form-card label textarea,
+.form-card label select { min-width: 0; font: inherit; font-size: 12px; }
+.form-card label textarea { resize: vertical; }
+.form-card button[type="submit"] { display: inline-flex; align-items: center; justify-content: center; gap: 10px; justify-self: start; border: 0; cursor: pointer; }
+.form-card button[type="submit"]:disabled { opacity: .65; cursor: wait; }
+.form-card > small { color: #8c988f; font-size: 10px; line-height: 1.65; }
+.form-card .checkbox-label { display: flex !important; align-items: flex-start; gap: 9px; line-height: 1.6; }
+.form-card .checkbox-label input { flex: 0 0 auto; margin-top: 3px; }
+.get-involved-submit { min-width: 190px; }
+.donate-enquiry-layout { grid-template-columns: .9fr 1.1fr; }
+.donate-enquiry-copy { padding-top: 12px; }
+.donate-enquiry-copy h2,
+.contact-page-copy h2 { margin: 0 0 18px; color: #174d38; font: 600 31px/1.2 'Playfair Display', serif; }
+.donate-notice { margin: 25px 0; border-radius: 12px; }
+.donate-notice strong { display: block; color: #665637; }
+.donate-notice p { margin: 7px 0 0; color: #766d5b; font-size: 12px; line-height: 1.8; }
+.contact-page-layout { grid-template-columns: .8fr 1.2fr; }
+.contact-organisation-panel { margin: 28px 0; }
+.contact-page-copy > .btn { margin-top: 5px; }
+
+@media (max-width: 900px) {
+  .get-involved-form-layout,
+  .donate-enquiry-layout,
+  .contact-page-layout { grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
+  .get-involved-form-copy { padding-top: 0; }
+}
+@media (max-width: 680px) {
+  .admin-nav-login { align-self: flex-start; }
+  .form-two-fields { grid-template-columns: 1fr; gap: 13px; }
+  .get-involved-form-layout,
+  .donate-enquiry-layout,
+  .contact-page-layout { margin-top: 30px; }
+  .get-involved-form,
+  .donation-form,
+  .contact-form { padding: 24px 20px; }
+}
+.nav-links .admin-nav-login::after { display: none; }
